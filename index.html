@@ -1,0 +1,488 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>샛별리포트 — 2026년 유보통합</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+KR:wght@700;900&family=Pretendard:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --cream: #FDFAF5;
+    --ink: #1A1614;
+    --ink-soft: #4A4340;
+    --ink-mute: #8A8380;
+    --border: #E8E2D9;
+
+    --mint: #D6F0E8;
+    --mint-deep: #1A8C6A;
+    --mint-mid: #4BB896;
+
+    --peach: #FDE8DC;
+    --peach-deep: #C45A2A;
+    --peach-mid: #E87C4E;
+
+    --sky: #DFF0FB;
+    --sky-deep: #1A6FA0;
+    --sky-mid: #4A9FC8;
+
+    --lemon: #FEF5D4;
+    --lemon-deep: #9A7A10;
+
+    --lavender: #EDE8FB;
+    --lavender-deep: #5A3FBF;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    background: var(--cream);
+    color: var(--ink);
+    font-family: 'Pretendard', 'Noto Sans KR', sans-serif;
+    font-size: 15px;
+    line-height: 1.7;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  /* ── 레이아웃 ── */
+  .page { max-width: 560px; margin: 0 auto; padding: 32px 20px 60px; }
+
+  /* ── 헤더 ── */
+  .header { margin-bottom: 36px; padding-bottom: 24px; border-bottom: 2px solid var(--ink); }
+  .header-eyebrow {
+    display: inline-block;
+    font-size: 11px; font-weight: 600; letter-spacing: 2.5px;
+    color: var(--mint-deep);
+    background: var(--mint);
+    padding: 4px 10px; border-radius: 100px;
+    margin-bottom: 14px;
+  }
+  .header-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 32px; font-weight: 900;
+    line-height: 1.25; letter-spacing: -0.5px;
+    margin-bottom: 12px;
+  }
+  .header-title em { font-style: normal; color: var(--mint-deep); }
+  .header-desc {
+    font-size: 14px; color: var(--ink-soft); line-height: 1.75;
+    padding: 14px 16px;
+    background: white;
+    border-radius: 12px;
+    border-left: 4px solid var(--mint-mid);
+    margin-top: 16px;
+  }
+  .header-meta {
+    display: flex; gap: 16px;
+    margin-top: 16px;
+    font-size: 11px; color: var(--ink-mute);
+  }
+
+  /* ── 섹션 ── */
+  .section { margin-bottom: 36px; }
+  .section-tag {
+    display: inline-flex; align-items: center; gap: 7px;
+    font-size: 11px; font-weight: 700; letter-spacing: 1.5px;
+    margin-bottom: 14px;
+  }
+  .tag-dot { width: 8px; height: 8px; border-radius: 50%; }
+  .tag-dot.green { background: var(--mint-deep); }
+  .tag-dot.gray { background: var(--ink-mute); }
+  .tag-text-green { color: var(--mint-deep); }
+  .tag-text-gray { color: var(--ink-mute); }
+
+  .section-title {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 20px; font-weight: 700;
+    line-height: 1.35; margin-bottom: 16px;
+  }
+
+  /* ── 변화 아이템 카드 ── */
+  .change-list { display: flex; flex-direction: column; gap: 10px; }
+  .change-card {
+    background: white;
+    border-radius: 14px;
+    padding: 16px 18px;
+    border: 1px solid var(--border);
+    display: flex; gap: 14px; align-items: flex-start;
+    transition: box-shadow 0.2s;
+  }
+  .change-card:hover { box-shadow: 0 4px 20px rgba(0,0,0,0.07); }
+  .change-icon {
+    width: 42px; height: 42px; border-radius: 10px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 20px; flex-shrink: 0;
+  }
+  .icon-mint { background: var(--mint); }
+  .icon-peach { background: var(--peach); }
+  .icon-sky { background: var(--sky); }
+  .icon-lemon { background: var(--lemon); }
+  .icon-lavender { background: var(--lavender); }
+  .change-body {}
+  .change-badge {
+    display: inline-block; font-size: 10px; font-weight: 600;
+    padding: 2px 8px; border-radius: 100px; margin-bottom: 4px;
+  }
+  .badge-mint { background: var(--mint); color: var(--mint-deep); }
+  .badge-peach { background: var(--peach); color: var(--peach-deep); }
+  .badge-sky { background: var(--sky); color: var(--sky-deep); }
+  .badge-lemon { background: var(--lemon); color: var(--lemon-deep); }
+  .badge-lavender { background: var(--lavender); color: var(--lavender-deep); }
+  .change-main { font-size: 14px; font-weight: 700; margin-bottom: 4px; line-height: 1.4; }
+  .change-sub { font-size: 12px; color: var(--ink-soft); line-height: 1.65; }
+
+  /* ── 비교표 ── */
+  .compare-wrap { display: flex; flex-direction: column; gap: 8px; }
+  .compare-row { display: grid; grid-template-columns: 60px 1fr 18px 1fr; gap: 6px; align-items: center; }
+  .cmp-label { font-size: 11px; font-weight: 600; color: var(--ink-mute); }
+  .cmp-before {
+    background: white; border: 1px solid var(--border);
+    border-radius: 8px; padding: 8px 12px;
+    font-size: 12px; color: var(--ink-soft); line-height: 1.4;
+  }
+  .cmp-arrow { text-align: center; font-size: 13px; color: var(--ink-mute); }
+  .cmp-after {
+    background: var(--ink); color: white;
+    border-radius: 8px; padding: 8px 12px;
+    font-size: 12px; font-weight: 600; line-height: 1.4;
+  }
+
+  /* ── 무상 확대 ── */
+  .expand-list { display: flex; flex-direction: column; gap: 8px; }
+  .expand-row { display: flex; align-items: center; gap: 10px; }
+  .expand-year { font-size: 11px; font-weight: 700; color: var(--ink-mute); min-width: 34px; }
+  .expand-pill {
+    flex: 1; border-radius: 8px; padding: 10px 14px;
+    font-size: 13px; font-weight: 600; line-height: 1.3;
+  }
+  .expand-pill .pill-sub { font-size: 11px; font-weight: 400; opacity: 0.75; display: block; margin-top: 1px; }
+  .pill-done { background: var(--mint); color: var(--mint-deep); }
+  .pill-plan {
+    background: white; color: var(--ink-mute);
+    border: 1.5px dashed var(--border);
+  }
+
+  /* ── 추진 중 목록 ── */
+  .plan-list { display: flex; flex-direction: column; }
+  .plan-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .plan-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .plan-item:first-child { padding-top: 0; }
+  .plan-dot {
+    width: 7px; height: 7px; border-radius: 50%;
+    border: 2px solid var(--ink-mute);
+    flex-shrink: 0; margin-top: 7px;
+  }
+  .plan-text { font-size: 13px; color: var(--ink-soft); line-height: 1.7; }
+  .plan-text strong { color: var(--ink); font-weight: 700; }
+
+  /* ── 카드 래퍼 ── */
+  .card-white {
+    background: white; border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px;
+  }
+  .card-cream {
+    background: var(--cream); border: 1px solid var(--border);
+    border-radius: 14px; padding: 18px 20px;
+  }
+
+  /* ── 알림 박스 ── */
+  .notice {
+    background: var(--lemon); border-radius: 10px;
+    padding: 14px 16px; margin-top: 10px;
+    font-size: 12px; color: var(--lemon-deep); line-height: 1.7;
+  }
+  .notice strong { font-weight: 700; }
+
+  /* ── 체크리스트 ── */
+  .chk-list { display: flex; flex-direction: column; }
+  .chk-item {
+    display: flex; gap: 12px; align-items: flex-start;
+    padding: 12px 0; border-bottom: 1px solid var(--border);
+  }
+  .chk-item:last-child { border-bottom: none; padding-bottom: 0; }
+  .chk-item:first-child { padding-top: 0; }
+  .chk-box {
+    width: 18px; height: 18px;
+    border: 2px solid var(--mint-mid);
+    border-radius: 5px; flex-shrink: 0; margin-top: 2px;
+    display: flex; align-items: center; justify-content: center;
+  }
+  .chk-main { font-size: 14px; font-weight: 600; line-height: 1.4; margin-bottom: 3px; }
+  .chk-sub { font-size: 12px; color: var(--ink-soft); line-height: 1.55; }
+
+  /* ── 구분선 ── */
+  .divider { height: 1px; background: var(--border); margin: 16px 0; }
+
+  /* ── 푸터 ── */
+  .footer {
+    border-top: 1px solid var(--border); padding-top: 20px; margin-top: 8px;
+    font-size: 11px; color: var(--ink-mute); line-height: 1.85;
+  }
+  .footer-logo {
+    font-family: 'Noto Serif KR', serif;
+    font-size: 14px; font-weight: 700;
+    color: var(--ink); margin-bottom: 6px;
+  }
+  .footer-logo span { color: var(--mint-deep); }
+
+  /* ── 반응형 ── */
+  @media (max-width: 400px) {
+    .header-title { font-size: 26px; }
+    .compare-row { grid-template-columns: 52px 1fr 14px 1fr; }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+
+  <!-- 헤더 -->
+  <header class="header">
+    <div class="header-eyebrow">샛별리포트 · 2026년 4월</div>
+    <h1 class="header-title">2026년 유보통합,<br>우리 아이한테<br><em>뭐가 달라지나요?</em></h1>
+    <div class="header-desc">
+      어린이집과 유치원이 하나로 통합되는 유보통합 정책.<br>
+      <strong>확정된 내용</strong>과 <strong>아직 추진 중인 내용</strong>을 나눠서 정리했어요.
+    </div>
+    <div class="header-meta">
+      <span>자료: 교육부 · 서울시교육청 · KTV</span>
+      <span>2026.04 기준</span>
+    </div>
+  </header>
+
+  <!-- 섹션 1: 확정된 변화 -->
+  <section class="section">
+    <div class="section-tag">
+      <div class="tag-dot green"></div>
+      <span class="tag-text-green">지금 확정된 변화</span>
+    </div>
+    <h2 class="section-title">이미 시작됐거나<br>예산까지 확정된 것들</h2>
+
+    <div class="change-list">
+      <div class="change-card">
+        <div class="change-icon icon-mint">🏛️</div>
+        <div class="change-body">
+          <span class="change-badge badge-mint">관리 체계 · 2023년 완료</span>
+          <div class="change-main">보육 업무가 교육부로 이관됐어요</div>
+          <div class="change-sub">유치원은 교육부, 어린이집은 보건복지부로 나뉘어 있던 관할이 2023년 말 교육부로 일원화 완료. 영유아정책국 신설(52명 배치).</div>
+        </div>
+      </div>
+
+      <div class="change-card">
+        <div class="change-icon icon-sky">🏫</div>
+        <div class="change-body">
+          <span class="change-badge badge-sky">시범기관 · 2024년~ 운영 중</span>
+          <div class="change-main">'영유아학교' 시범기관이 운영 중이에요</div>
+          <div class="change-sub">가칭 '영유아학교' 시범기관이 2024년부터 지정·운영 중. 기관 명칭과 세부 기준은 아직 확정 전.</div>
+        </div>
+      </div>
+
+      <div class="change-card">
+        <div class="change-icon icon-lavender">📱</div>
+        <div class="change-body">
+          <span class="change-badge badge-lavender">입학 신청 · 2026학년도부터</span>
+          <div class="change-main">유치원 모집, 유보통합포털로 일원화됐어요</div>
+          <div class="change-sub">2026학년도 유치원 모집·접수는 유보통합포털에서 진행. 어린이집은 당분간 아이사랑 중심 병행.</div>
+        </div>
+      </div>
+
+      <div class="change-card">
+        <div class="change-icon icon-peach">👶</div>
+        <div class="change-body">
+          <span class="change-badge badge-peach">교사 비율 · 2026년 예산 반영</span>
+          <div class="change-main">0세반, 교사 1명이 아이 2명을 돌봐요</div>
+          <div class="change-sub">기존 1:3에서 1:2로 개선. 2026년 예산에 반영 완료. 지역 여건에 따라 단계적으로 도입.</div>
+        </div>
+      </div>
+
+      <div class="change-card">
+        <div class="change-icon icon-lemon">🌙</div>
+        <div class="change-body">
+          <span class="change-badge badge-lemon">야간연장 · 2026년 3월~</span>
+          <div class="change-main">야간 연장 보육료, 시간 한도가 없어졌어요</div>
+          <div class="change-sub">기존 월 60시간 한도 폐지. 2026년 3월부터 시간 초과 시에도 추가 자부담 없이 이용 가능.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 섹션 2: 비교 -->
+  <section class="section">
+    <div class="section-tag">
+      <div class="tag-dot green"></div>
+      <span class="tag-text-green">달라지는 구조</span>
+    </div>
+    <h2 class="section-title">이전과 이후,<br>한눈에 비교</h2>
+
+    <div class="card-white">
+      <div class="compare-wrap">
+        <div class="compare-row">
+          <span class="cmp-label">기관</span>
+          <div class="cmp-before">유치원 + 어린이집 분리</div>
+          <div class="cmp-arrow">→</div>
+          <div class="cmp-after">통합기관 (명칭 확정 예정)</div>
+        </div>
+        <div class="compare-row">
+          <span class="cmp-label">관리</span>
+          <div class="cmp-before">교육부 + 복지부 이원화</div>
+          <div class="cmp-arrow">→</div>
+          <div class="cmp-after">교육부 중심 일원화</div>
+        </div>
+        <div class="compare-row">
+          <span class="cmp-label">신청</span>
+          <div class="cmp-before">기관별 창구 따로</div>
+          <div class="cmp-arrow">→</div>
+          <div class="cmp-after">유보통합포털 한 곳에서</div>
+        </div>
+        <div class="compare-row">
+          <span class="cmp-label">돌봄</span>
+          <div class="cmp-before">기본 8시간</div>
+          <div class="cmp-arrow">→</div>
+          <div class="cmp-after">최대 12시간 (8h+4h)</div>
+        </div>
+        <div class="compare-row">
+          <span class="cmp-label">0세 비율</span>
+          <div class="cmp-before">교사 1명 : 아동 3명</div>
+          <div class="cmp-arrow">→</div>
+          <div class="cmp-after">교사 1명 : 아동 2명</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 섹션 3: 추진 중 -->
+  <section class="section">
+    <div class="section-tag">
+      <div class="tag-dot gray"></div>
+      <span class="tag-text-gray">추진 중 · 아직 확정 전</span>
+    </div>
+    <h2 class="section-title">방향은 잡혔지만<br>확정되지 않은 것들</h2>
+
+    <div class="card-cream">
+      <div style="font-size:12px;color:var(--ink-mute);margin-bottom:14px;line-height:1.7">
+        아래 내용은 정부가 목표로 제시한 방향이에요. 예산·법안·지자체 상황에 따라 시점이 달라질 수 있어요.
+      </div>
+
+      <div style="margin-bottom:18px">
+        <div style="font-size:13px;font-weight:700;margin-bottom:10px;color:var(--ink)">무상보육 단계 확대</div>
+        <div class="expand-list">
+          <div class="expand-row">
+            <span class="expand-year">2025</span>
+            <div class="expand-pill pill-done">만 5세 무상보육 시작</div>
+          </div>
+          <div class="expand-row">
+            <span class="expand-year">2026</span>
+            <div class="expand-pill pill-done">만 4세로 확대 추진 중</div>
+          </div>
+          <div class="expand-row">
+            <span class="expand-year">2027</span>
+            <div class="expand-pill pill-plan">만 3세까지 확대
+              <span class="pill-sub">예정 · 미확정</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div class="divider"></div>
+
+      <div class="plan-list">
+        <div class="plan-item">
+          <div class="plan-dot"></div>
+          <div class="plan-text"><strong>특별활동비·현장학습비 지원 포함</strong> — 부모 부담 항목을 지원 대상에 포함하는 방향 추진 중. 전국 기준 미확정.</div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-dot"></div>
+          <div class="plan-text"><strong>3~5세 교사:아동 비율 1:8 목표</strong> — 시범·선도 기관부터 순차 확대. 전국 일괄 적용 시점 미정.</div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-dot"></div>
+          <div class="plan-text"><strong>교사 자격 통합</strong> — 0~5세 단일 자격 제도 도입 여부 논의 중. 보육교사·유치원교사 통합 기준 미확정.</div>
+        </div>
+        <div class="plan-item">
+          <div class="plan-dot"></div>
+          <div class="plan-text"><strong>연간 2조원 이상 추가 예산 필요</strong> — 재원 확보 방안 및 유보통합 3법 국회 처리 지연 중.</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="notice">
+      <strong>만 1~2세 전면 무상</strong>은 아직 발표된 바 없어요. 지자체마다 추가 지원이 다르니 거주 지역 공고를 꼭 확인하세요.
+    </div>
+  </section>
+
+  <!-- 섹션 4: 체크리스트 -->
+  <section class="section">
+    <div class="section-tag">
+      <div class="tag-dot green"></div>
+      <span class="tag-text-green">부모 체크리스트</span>
+    </div>
+    <h2 class="section-title">기관 선택 전에<br>확인할 것들</h2>
+
+    <div class="card-white">
+      <div class="chk-list">
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div>
+            <div class="chk-main">유보통합포털 가입 + 자녀정보 등록했나요?</div>
+            <div class="chk-sub">유치원 입학 신청은 유보통합포털에서 진행돼요</div>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div>
+            <div class="chk-main">0세반이라면 — 1:2 비율 실제 적용 시점 확인</div>
+            <div class="chk-sub">예산은 반영됐지만 기관별 도입 시점이 달라요</div>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div>
+            <div class="chk-main">아침·저녁 돌봄 운영 여부와 시간 확인</div>
+            <div class="chk-sub">전담 교사 배치 여부도 함께 물어보세요</div>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div>
+            <div class="chk-main">특별활동비·현장학습비 항목과 금액 확인</div>
+            <div class="chk-sub">지자체·기관마다 지원 범위가 달라요</div>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div>
+            <div class="chk-main">우리 지역 무상보육 범위 공고 확인</div>
+            <div class="chk-sub">부산 등 일부 지자체는 3~5세 전면 무상 시행 중</div>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div>
+            <div class="chk-main">해당 기관이 영유아학교 시범기관인지 확인</div>
+            <div class="chk-sub">시범기관은 통합 운영 모델을 먼저 적용해요</div>
+          </div>
+        </div>
+        <div class="chk-item">
+          <div class="chk-box"></div>
+          <div>
+            <div class="chk-main">야간연장 이용 중이라면 — 3월부터 한도 폐지 확인</div>
+            <div class="chk-sub">월 60시간 초과 시에도 추가 자부담 없어요</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 푸터 -->
+  <footer class="footer">
+    <div class="footer-logo"><span>샛별</span>리포트</div>
+    자료 출처: 교육부 · 서울특별시교육청 · KTV · 베이비뉴스<br>
+    정책 방향은 예산·법안 상황에 따라 변경될 수 있어요.<br>
+    기관 공지와 거주 지자체 공고를 함께 확인하세요.
+  </footer>
+
+</div>
+</body>
+</html>
